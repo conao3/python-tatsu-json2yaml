@@ -1,4 +1,8 @@
-# tatsu-json2yaml
+<p align="center"><img src="docs/assets/banner.png" alt="tatsu-json2yaml: Convert JSON to YAML using a custom parser built with TatSu" width="880"></p>
+<p align="center"><strong>Convert JSON to YAML using a custom parser built with TatSu</strong></p>
+<p align="center"><a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/python-tatsu-json2yaml" alt="License"></a> <a href="https://github.com/conao3/python-tatsu-json2yaml/stargazers"><img src="https://img.shields.io/github/stars/conao3/python-tatsu-json2yaml?style=flat" alt="GitHub stars"></a></p>
+<p align="center"><a href="#features">Features</a> | <a href="#installation">Installation</a> | <a href="#usage">Usage</a> | <a href="#license">License</a></p>
+<h1>tatsu-json2yaml</h1>
 
 A JSON to YAML converter built with [TatSu](https://github.com/neogeny/TatSu), a Python library for parsing grammars.
 
