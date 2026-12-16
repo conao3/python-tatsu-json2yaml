@@ -1,20 +1,20 @@
 [build-system]
-requires = ["setuptools", "setuptools_scm"]
+requires = ["setuptools>=77", "setuptools_scm>=10.3.4"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "tatsu-json2yaml"
 description = "json2yaml converter powered by TatSu"
 readme = "README.md"
-license = {file = "LICENSE"}
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 classifiers = [
-    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
 ]
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = [
     "TatSu~=5.24.0"
 ]
@@ -26,17 +26,19 @@ tatsu-json2yaml = "tatsu_json2yaml.cli:main"
 [project.optional-dependencies]
 dev = [
     "pytest",
-    "pytest-icdiff"
+    "pytest-icdiff",
+    "PyYAML",
 ]
 
 [tool.setuptools]
 package-dir = {"" = "src"}
 
-[tool.setuptools.dynamic]
-version = {attr = "tatsu_json2yaml.version.version"}
+[tool.setuptools.package-data]
+"tatsu_json2yaml.lib" = ["grammar.ebnf"]
 
 [tool.setuptools_scm]
-write_to = "src/tatsu_json2yaml/version.py"
+version_file = "src/tatsu_json2yaml/version.py"
+write_to_source = true
 
 [tools.black]
 line-length = 100

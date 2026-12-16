@@ -1,20 +1,14 @@
 @@grammar :: JSON
-@@whitespace :: //
+@@whitespace :: /(?!)/
 @@parseinfo :: True
 
-start =
-    jsonvalue $
-    ;
-
-jsonobject =
-    '{' ','.{ ws jsonstring ws ':' jsonvalue }* '}'
-    ;
-
-jsonarray =
-    '[' ','.{ jsonvalue }* ']'
-    ;
-
-jsonvalue = ws jsonvalue_ ws;
+start = @:jsonvalue $;
+jsonobject = '{' ws pairs:jsonpairs '}';
+jsonpairs = ','.{jsonpair}*;
+jsonpair = ws key:jsonstring ws ':' value:jsonvalue;
+jsonarray = '[' ws elements:jsonelements ']';
+jsonelements = ','.{jsonvalue}*;
+jsonvalue = ws @:jsonvalue_ ws;
 
 jsonvalue_ =
     | jsonsymbol
@@ -25,11 +19,11 @@ jsonvalue_ =
     ;
 
 jsonnumber = jsonfloat | jsonint;
-jsonint = /[0-9]+/ ;
-jsonfloat = /[0-9]+\.[0-9]+/ ;
-jsonstring = '"' /(?:(?:\\.)|[^"])*/ '"' ;
-jsonsymbol = jsontrue | jsonfalse | jsonnull ;
-jsontrue = "true" ;
-jsonfalse = "false" ;
-jsonnull = "null" ;
-ws = /[ \t\n\r]*/ ;
+jsonint = /-?(?:0|[1-9][0-9]*)/;
+jsonfloat = /-?(?:0|[1-9][0-9]*)(?:\.[0-9]+(?:[eE][+-]?[0-9]+)?|[eE][+-]?[0-9]+)/;
+jsonstring = /"(?:[^"\\\x00-\x1f]|\\(?:["\\\x2fbfnrt]|u[0-9a-fA-F]{4}))*"/;
+jsonsymbol = jsontrue | jsonfalse | jsonnull;
+jsontrue = "true";
+jsonfalse = "false";
+jsonnull = "null";
+ws = /[ \t\n\r]*/;

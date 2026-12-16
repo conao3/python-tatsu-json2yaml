@@ -1,80 +1,39 @@
-from typing import Optional
+import json
+from importlib.resources import files
+
 import tatsu
 
 from . import types
 
 
 class JsonSemantics:
-    def jsonvalue(self, ast):
-        match ast:
-            case types.JsonValue():
-                return ast
-            case (_, val, _):
-                return val
-            case _:
-                raise ValueError(f'Unexpected jsonvalue: {ast}')
-
     def jsonobject(self, ast) -> types.JsonObject:
-        d = {}
-        match ast:
-            case ('{', pairs, '}'):
-                for pair in pairs:
-                    match pair:
-                        case (_, key, _, ':', val):
-                            d[key.value] = val
-                        case _:
-                            raise ValueError(f"Unexpected jsonobject->pair: {pair}")
-            case _:
-                raise ValueError(f"Unexpected jsonobject: {ast}")
-
-        return types.JsonObject(d)
+        return types.JsonObject({pair["key"].value: pair["value"] for pair in ast["pairs"]})
 
     def jsonarray(self, ast) -> types.JsonArray:
-        match ast:
-            case ('[', elements, ']'):
-                return types.JsonArray(elements)
-            case _:
-                raise ValueError(f"Unexpected jsonarray: {ast}")
+        return types.JsonArray(ast["elements"])
 
-    def jsonstring(self, ast) -> types.JsonString:
-        match ast:
-            case ('"', val, '"'):
-                return types.JsonString(val)
-            case _:
-                raise ValueError(f"Unexpected jsonstring: {ast}")
+    def jsonstring(self, ast: str) -> types.JsonString:
+        return types.JsonString(json.loads(ast))
 
-    def jsonint(self, ast) -> types.JsonInt:
+    def jsonint(self, ast: str) -> types.JsonInt:
         return types.JsonInt(int(ast))
 
-    def jsonfloat(self, ast) -> types.JsonFloat:
-        return types.JsonFloat(float(ast))
+    def jsonfloat(self, ast: str) -> types.JsonFloat:
+        return types.JsonFloat(float(ast), source=ast)
 
-    def jsonsymbol(self, ast) -> types.JsonSymbol:
-        match ast:
-            case 'true':
-                return types.TRUE
-            case 'false':
-                return types.FALSE
-            case 'null':
-                return types.NULL
-            case _:
-                raise ValueError(f"Unexpected jsonsymbol: {ast}")
+    def jsonsymbol(self, ast: str) -> types.JsonSymbol:
+        return {"true": types.TRUE, "false": types.FALSE, "null": types.NULL}[ast]
 
 
 class Parser:
     def __init__(self):
-        with open('./src/tatsu_json2yaml/lib/grammar.ebnf') as f:
-            self.grammar = f.read()
-
+        self.grammar = files(__package__).joinpath("grammar.ebnf").read_text(encoding="utf-8")
         self.model = tatsu.compile(self.grammar, semantics=JsonSemantics())
 
-    def read(self, inpt: str) -> Optional[types.JsonValue]:
-        res = self.model.parse(inpt)
+    def read(self, inpt: str) -> types.JsonValue:
+        result = self.model.parse(inpt)
+        if not isinstance(result, types.JsonValue):
+            raise ValueError(f"Unexpected result: {type(result)}, {result}")
 
-        if not res:
-            return
-
-        if not isinstance(res, types.JsonValue):
-            raise ValueError(f'Unexpected result: {type(res)}, {res}')
-
-        return res
+        return result

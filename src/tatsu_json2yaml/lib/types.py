@@ -27,13 +27,15 @@ class JsonInt(JsonNumber):
 
 
 class JsonFloat(JsonNumber):
-    pass
+    def __init__(self, value: float, *, source: str | None = None):
+        super().__init__(value)
+        self.source = source
 
 
 class JsonSymbol(JsonValue):
     pass
 
 
-FALSE = JsonSymbol('false')
-TRUE = JsonSymbol('true')
-NULL = JsonSymbol('null')
+FALSE = JsonSymbol("false")
+TRUE = JsonSymbol("true")
+NULL = JsonSymbol("null")

@@ -1,8 +1,6 @@
 from typing import Optional
 
-from . import generator
-from . import parser
-from . import types
+from . import generator, parser, types
 
 parser_ = parser.Parser()
 generator_ = generator.Json2YamlGenerator()

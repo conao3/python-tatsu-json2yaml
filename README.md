@@ -9,7 +9,7 @@ A JSON to YAML converter built with [TatSu](https://github.com/neogeny/TatSu), a
 ## Features
 
 - Interactive REPL for quick conversions
-- File-based conversion via command line
+- Convert from a UTF-8 file or standard input, and write to a file or standard output
 - Custom JSON parser using TatSu grammar
 
 ## Installation
@@ -41,16 +41,16 @@ tatsu-json2yaml
 ```
 json2yaml> [1, 2, 3]
 - 1
-  2
-  3
+- 2
+- 3
 
 json2yaml> {"a": {"b": "c"}, "d": [1, 2, 3]}
 a:
   b: "c"
 d:
   - 1
-    2
-    3
+  - 2
+  - 3
 ```
 
 ### File Mode
@@ -61,9 +61,29 @@ Convert a JSON file directly:
 tatsu-json2yaml -i input.json
 ```
 
+Use `-i -` to read one complete JSON document from standard input, including
+multiline documents. Use `-o FILE` to write UTF-8 YAML to a file instead of
+standard output (`-o -` explicitly selects standard output).
+
+```bash
+tatsu-json2yaml -i input.json -o output.yaml
+printf '%s\n' '{"enabled": true, "items": []}' | tatsu-json2yaml -i -
+```
+
+Invalid input produces an error on standard error and a nonzero exit status.
+A conversion error leaves an existing output file unchanged. Successful
+conversion replaces the output file if it already exists. Interactive mode
+takes one JSON value per line and exits on EOF.
+
 ## Requirements
 
-- Python 3.10
+- Python 3.12 or later
+
+Run the offline test suite after installing the development dependencies:
+
+```bash
+python -m pytest
+```
 
 ## License
 
