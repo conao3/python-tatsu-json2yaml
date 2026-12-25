@@ -6,6 +6,9 @@ from tatsu.exceptions import FailedParse
 
 from . import lib
 
+# The parser uses dozens of Python frames for each level of JSON nesting.
+_RECURSION_LIMIT = 10_000
+
 
 def _convert(source: str) -> str:
     output = lib.main.rep(source) if source.strip(" \t\r\n") else None
@@ -47,6 +50,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
+    sys.setrecursionlimit(max(sys.getrecursionlimit(), _RECURSION_LIMIT))
     try:
         if args.input is None:
             repl()

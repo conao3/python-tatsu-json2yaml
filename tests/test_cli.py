@@ -1,9 +1,11 @@
+import json
 import os
 import subprocess
 import sys
 from pathlib import Path
 
 import pytest
+import yaml
 
 SRC = Path(__file__).resolve().parents[1] / "src"
 
@@ -81,3 +83,16 @@ def test_interactive_mode_continues_after_invalid_input(tmp_path):
     assert result.stdout.count("json2yaml> ") == 4
     assert "tatsu-json2yaml:" in result.stderr
     assert "Traceback" not in result.stderr
+
+
+@pytest.mark.parametrize("source", ["[" * 100 + "]" * 100, '{"a":' * 100 + "1" + "}" * 100])
+def test_deeply_nested_input(tmp_path, source):
+    result = cli(tmp_path, "-i", "-", input_text=source)
+    assert (result.returncode, result.stderr) == (0, "")
+    assert yaml.safe_load(result.stdout) == json.loads(source)
+
+
+def test_excessive_nesting_has_a_clear_error(tmp_path):
+    result = cli(tmp_path, "-i", "-", input_text="[" * 5000 + "]" * 5000)
+    assert (result.returncode, result.stdout) == (1, "")
+    assert result.stderr == "tatsu-json2yaml: JSON nesting is too deep.\n"
