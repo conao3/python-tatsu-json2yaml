@@ -1,0 +1,67 @@
+{
+  "base": "ccb4994a8f8b25abb34effa48cf08991de0bd9cc",
+  "environment": "Codex Cloud VM, editable dev install",
+  "python": "3.12.14",
+  "packages": {
+    "TatSu": "5.24.0",
+    "pytest": "9.2.0",
+    "pytest-icdiff": "0.9",
+    "PyYAML": "6.0.5"
+  },
+  "command": "python -m pytest",
+  "timer": "perf_counter_ns, separate sequential processes",
+  "runs": [
+    {
+      "wall_ns": 14941087876,
+      "exit_code": 0,
+      "summary": "86 passed in 13.82s"
+    },
+    {
+      "wall_ns": 16394064398,
+      "exit_code": 0,
+      "summary": "86 passed in 15.88s"
+    },
+    {
+      "wall_ns": 14160565750,
+      "exit_code": 0,
+      "summary": "86 passed in 13.69s"
+    },
+    {
+      "wall_ns": 13802983013,
+      "exit_code": 0,
+      "summary": "86 passed in 13.26s"
+    },
+    {
+      "wall_ns": 15227944029,
+      "exit_code": 0,
+      "summary": "86 passed in 14.55s"
+    },
+    {
+      "wall_ns": 14453269257,
+      "exit_code": 0,
+      "summary": "86 passed in 13.87s"
+    },
+    {
+      "wall_ns": 14906675953,
+      "exit_code": 0,
+      "summary": "86 passed in 14.44s"
+    },
+    {
+      "wall_ns": 14046745807,
+      "exit_code": 0,
+      "summary": "86 passed in 13.50s"
+    },
+    {
+      "wall_ns": 13861500335,
+      "exit_code": 0,
+      "summary": "86 passed in 13.32s"
+    },
+    {
+      "wall_ns": 12253375541,
+      "exit_code": 0,
+      "summary": "86 passed in 11.69s"
+    }
+  ],
+  "median_wall_ns": 14306917503.5,
+  "failures": 0
+}

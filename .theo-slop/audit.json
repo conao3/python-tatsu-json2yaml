@@ -1,0 +1,52 @@
+{
+  "stage": 1,
+  "base": "ccb4994a8f8b25abb34effa48cf08991de0bd9cc",
+  "reviewed_in_full": [
+    "setup.py",
+    "src/tatsu_json2yaml/cli.py",
+    "src/tatsu_json2yaml/lib/__init__.py",
+    "src/tatsu_json2yaml/lib/generator.py",
+    "src/tatsu_json2yaml/lib/grammar.ebnf",
+    "src/tatsu_json2yaml/lib/main.py",
+    "src/tatsu_json2yaml/lib/parser.py",
+    "src/tatsu_json2yaml/lib/types.py",
+    "tests/test_cli.py",
+    "tests/test_conversion.py"
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "title": "Identity wrapper",
+      "file": "src/tatsu_json2yaml/lib/main.py",
+      "lines": "14-15,24",
+      "evidence": "EVAL returns its argument unchanged. rep invokes it between READ and PRINT. Check callers and compatibility before changing this public hook."
+    },
+    {
+      "id": "F2",
+      "title": "Repeated YAML load",
+      "file": "tests/test_conversion.py",
+      "lines": "73-74",
+      "evidence": "Each of 22 mapping key cases decodes identical YAML twice. Reuse the parsed object for the equality and key type checks. Preserve both checks."
+    },
+    {
+      "id": "F3",
+      "title": "Repeated JSON reads",
+      "file": "tests/test_conversion.py",
+      "lines": "154-159",
+      "evidence": "Each of three literals goes through READ twice for separate type and value checks. Bind each result once so both assertions examine the same node."
+    },
+    {
+      "id": "F4",
+      "title": "Integer conversion limit",
+      "file": "src/tatsu_json2yaml/lib/parser.py",
+      "lines": "19-20",
+      "evidence": "The grammar accepts a 4301-digit integer. On this VM rep(\"9\" * 4301) raises ValueError at int(ast) with the default 4300-digit limit. Treat this as an input limitation pending a supported range decision. Keep the interpreter safeguard enabled."
+    }
+  ],
+  "no_findings": [
+    "tests that cannot fail",
+    "comments repeating the code",
+    "dead legacy paths",
+    "fixed sleeps"
+  ]
+}

@@ -1,0 +1,70 @@
+Base ccb4994a8f8b25abb34effa48cf08991de0bd9cc
+Console script tatsu-json2yaml = tatsu_json2yaml.cli:main
+Module invocation python -m tatsu_json2yaml.cli [-h] [-i INPUT] [-o OUTPUT]
+Options -i/--input and -o/--output accept - for standard streams. No input option starts the REPL.
+
+Public definitions in tracked Python sources, including constructors and the lib.main re-export.
+Inherited members, dependency imports and generated version metadata excluded.
+
+tatsu_json2yaml.cli
+  repl() -> None
+  parse_args(argv: list[str] | None=None) -> argparse.Namespace
+  main(argv: list[str] | None=None) -> int
+
+tatsu_json2yaml.lib
+  from . import main
+
+tatsu_json2yaml.lib.generator
+  indent(text: str) -> str
+  class Json2YamlGenerator(tatsu.codegen.CodeGenerator)
+    class JsonObject(tatsu.codegen.ModelRenderer)
+      template = '{form}'
+      render_fields(self, fields)
+    class JsonArray(tatsu.codegen.ModelRenderer)
+      template = '{form}'
+      render_fields(self, fields)
+    class JsonString(tatsu.codegen.ModelRenderer)
+      template = '{form}'
+      render_fields(self, fields)
+    class JsonNumber(tatsu.codegen.ModelRenderer)
+      template = '{value}'
+    class JsonFloat(tatsu.codegen.ModelRenderer)
+      template = '{form}'
+      render_fields(self, fields)
+    class JsonSymbol(tatsu.codegen.ModelRenderer)
+      template = '{value}'
+
+tatsu_json2yaml.lib.main
+  parser_ = parser.Parser()
+  generator_ = generator.Json2YamlGenerator()
+  READ(x: Optional[str]) -> Optional[types.JsonValue]
+  EVAL(x: Optional[types.JsonValue]) -> Optional[types.JsonValue]
+  PRINT(x: Optional[types.JsonValue]) -> Optional[str]
+  rep(inpt: Optional[str]) -> Optional[str]
+
+tatsu_json2yaml.lib.parser
+  class JsonSemantics
+    jsonobject(self, ast) -> types.JsonObject
+    jsonarray(self, ast) -> types.JsonArray
+    jsonstring(self, ast: str) -> types.JsonString
+    jsonint(self, ast: str) -> types.JsonInt
+    jsonfloat(self, ast: str) -> types.JsonFloat
+    jsonsymbol(self, ast: str) -> types.JsonSymbol
+  class Parser
+    __init__(self)
+    read(self, inpt: str) -> types.JsonValue
+
+tatsu_json2yaml.lib.types
+  class JsonValue(tatsu.objectmodel.Node)
+    __init__(self, value)
+  class JsonObject(JsonValue)
+  class JsonArray(JsonValue)
+  class JsonString(JsonValue)
+  class JsonNumber(JsonValue)
+  class JsonInt(JsonNumber)
+  class JsonFloat(JsonNumber)
+    __init__(self, value: float, *, source: str | None=None)
+  class JsonSymbol(JsonValue)
+  FALSE = JsonSymbol('false')
+  TRUE = JsonSymbol('true')
+  NULL = JsonSymbol('null')
